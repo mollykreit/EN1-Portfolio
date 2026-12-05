@@ -1,0 +1,207 @@
+# ===== plate.py: the PLATE hub =====
+# Motors A and B control front/back tilt as a pair.
+# Motors C and D control left/right tilt as a pair.
+# Press either hub button to reset the motors to their specified positions.
+
+from spikecomm import Scanner
+from hub import port, light_matrix, button
+import runloop
+import motor
+import motor_pair
+import time
+
+# ---------- Settings: change these to fit YOUR build ----------
+
+PREFIX = "!MS"                   # MUST match PREFIX in handheld.py
+
+MOTOR_DEGREES_PER_TILT = 0.5     # Adjust how much the plate moves for each hand tilt
+MAX_MOTOR_DEGREES = 20           # Maximum turn from the starting level position
+MOTOR_SPEED = 200                # Motor speed in degrees per second
+MIN_MOVE_DEGREES = 2             # Ignore tiny changes to reduce buzzing
+LOST_SIGNAL_MS = 1000            # Return to level after this long without a message
+
+RESET_SPEED = 200                # Speed used for the button reset
+RESET_ACCELERATION = 300         # Acceleration used for the button reset
+
+# ---------- Listening for the hand-held hub ----------
+
+# Store the latest tilt values and the time they arrived.
+latest = {"front_back": 0, "left_right": 0, "time": None}
+
+
+def on_tilt(values):
+    # Save front/back and left/right values from each broadcast.
+    if len(values) == 2:
+        latest["front_back"] = values[0]
+        latest["left_right"] = values[1]
+        latest["time"] = time.ticks_ms()
+
+
+# ---------- Main program ----------
+
+async def main():
+    # Clear pair assignments left behind by earlier runs.
+    motor_pair.unpair(motor_pair.PAIR_1)
+    motor_pair.unpair(motor_pair.PAIR_2)
+
+    # Pair A+B for front/back, and C+D for left/right.
+    motor_pair.pair(motor_pair.PAIR_1, port.A, port.B)
+    motor_pair.pair(motor_pair.PAIR_2, port.C, port.D)
+
+    # Hold each pair at its starting position.
+    motor_pair.stop(motor_pair.PAIR_1, stop=motor.HOLD)
+    motor_pair.stop(motor_pair.PAIR_2, stop=motor.HOLD)
+
+    # Start listening for tilt broadcasts.
+    scanner = Scanner(PREFIX)
+    scanner.listen(on_tilt)
+
+    # Remember the last requested target for each axis.
+    front_back_target = 0
+    left_right_target = 0
+    was_hearing = False
+
+    # Show that the plate hub is ready and waiting for a signal.
+    print("Plate hub ready. Waiting for handheld.py ...")
+    light_matrix.show_image(light_matrix.IMAGE_NO)
+
+    # Keep checking for signals, button presses, and motor targets.
+    while True:
+        # Check whether a recent broadcast has arrived.
+        hearing = False
+        if latest["time"] is not None:
+            hearing = time.ticks_diff(
+                time.ticks_ms(),
+                latest["time"]
+            ) < LOST_SIGNAL_MS
+
+        # Update the display when the signal starts or stops.
+        if hearing != was_hearing:
+            if hearing:
+                print("Hearing the hand-held hub. Tilt it!")
+                light_matrix.show_image(light_matrix.IMAGE_YES)
+            else:
+                print("Lost the hand-held hub. Going back to level.")
+                light_matrix.show_image(light_matrix.IMAGE_NO)
+            was_hearing = hearing
+
+        # Check whether either hub button is pressed.
+        if button.pressed(button.LEFT) or button.pressed(button.RIGHT):
+            print("Resetting motor positions.")
+
+            # Unpair the motors so each can be positioned independently.
+            motor_pair.unpair(motor_pair.PAIR_1)
+            motor_pair.unpair(motor_pair.PAIR_2)
+
+            # Move each motor to its requested absolute position.
+            await motor.run_to_absolute_position(
+                port.A, -113, RESET_SPEED,
+                acceleration=RESET_ACCELERATION,
+                stop=motor.HOLD
+            )
+            await motor.run_to_absolute_position(
+                port.B, -113, RESET_SPEED,
+                acceleration=RESET_ACCELERATION,
+                stop=motor.HOLD
+            )
+            await motor.run_to_absolute_position(
+                port.C, -168, RESET_SPEED,
+                acceleration=RESET_ACCELERATION,
+                stop=motor.HOLD
+            )
+            await motor.run_to_absolute_position(
+                port.D, -88, RESET_SPEED,
+                acceleration=RESET_ACCELERATION,
+                stop=motor.HOLD
+            )
+
+            # Pair the motors again for tilt control.
+            motor_pair.pair(motor_pair.PAIR_1, port.A, port.B)
+            motor_pair.pair(motor_pair.PAIR_2, port.C, port.D)
+
+            # Hold the motors at their reset positions.
+            motor_pair.stop(motor_pair.PAIR_1, stop=motor.HOLD)
+            motor_pair.stop(motor_pair.PAIR_2, stop=motor.HOLD)
+
+            # Start the tilt targets again from zero after the reset.
+            front_back_target = 0
+            left_right_target = 0
+
+            # Wait for both buttons to be released to prevent repeated resets.
+            while button.pressed(button.LEFT) or button.pressed(button.RIGHT):
+                await runloop.sleep_ms(20)
+
+        # Use the latest tilt while connected, or zero tilt if the signal is lost.
+        if hearing:
+            front_back_tilt = latest["front_back"]
+            left_right_tilt = latest["left_right"]
+        else:
+            front_back_tilt = 0
+            left_right_tilt = 0
+
+        # Convert front/back tilt to a target within the allowed range.
+        new_front_back_target = round(
+            front_back_tilt * MOTOR_DEGREES_PER_TILT
+        )
+        new_front_back_target = max(
+            -MAX_MOTOR_DEGREES,
+            min(MAX_MOTOR_DEGREES, new_front_back_target)
+        )
+
+        # Move pair A+B by the change in the front/back target.
+        front_back_change = new_front_back_target - front_back_target
+        if abs(front_back_change) >= MIN_MOVE_DEGREES:
+            if front_back_change > 0:
+                await motor_pair.move_tank_for_degrees(
+                    motor_pair.PAIR_1,
+                    front_back_change,
+                    MOTOR_SPEED,
+                    MOTOR_SPEED,
+                    stop=motor.HOLD
+                )
+            else:
+                await motor_pair.move_tank_for_degrees(
+                    motor_pair.PAIR_1,
+                    -front_back_change,
+                    -MOTOR_SPEED,
+                    -MOTOR_SPEED,
+                    stop=motor.HOLD
+                )
+            front_back_target = new_front_back_target
+
+        # Convert left/right tilt to a target within the allowed range.
+        new_left_right_target = round(
+            left_right_tilt * MOTOR_DEGREES_PER_TILT
+        )
+        new_left_right_target = max(
+            -MAX_MOTOR_DEGREES,
+            min(MAX_MOTOR_DEGREES, new_left_right_target)
+        )
+
+        # Move pair C+D by the change in the left/right target.
+        left_right_change = new_left_right_target - left_right_target
+        if abs(left_right_change) >= MIN_MOVE_DEGREES:
+            if left_right_change > 0:
+                await motor_pair.move_tank_for_degrees(
+                    motor_pair.PAIR_2,
+                    left_right_change,
+                    MOTOR_SPEED,
+                    MOTOR_SPEED,
+                    stop=motor.HOLD
+                )
+            else:
+                await motor_pair.move_tank_for_degrees(
+                    motor_pair.PAIR_2,
+                    -left_right_change,
+                    -MOTOR_SPEED,
+                    -MOTOR_SPEED,
+                    stop=motor.HOLD
+                )
+            left_right_target = new_left_right_target
+
+        # Pause briefly before checking again.
+        await runloop.sleep_ms(50)
+
+
+# Start the program.
+runloop.run(main())
