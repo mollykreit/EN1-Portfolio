@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Final Project: Ocean Maze</title>
+    <link rel="stylesheet" href="./project.css">
+</head>
+<body>
+
+    <header class="header">
+        <nav class="navbar">
+            <a href="./index.html" class="active">Home</a>
+        </nav>
+    </header>
+
+    <div class="proj-container">
+
+        <h1 class="proj-header">Project Portfolio</h1>
+
+        <h2 class="proj-header">Final Project: Ocean Maze</h2>
+
+        <div class="proj-img-container">
+            <img src="./images/final24.jpg" alt="Ocean-themed tilting maze project with a turtle joystick">
+        </div>
+
+        <div class="proj-video-container">
+            <video controls aria-label="Final ocean maze project demonstration">
+                <source src="./images/final0.mp4" type="video/mp4">
+                Your browser does not support the video element.
+            </video>
+        </div>
+
+        <div class="proj-desc">
+            <p>For our final project, our task was to create some kind of fun experience for 5-7 year old kids. We had about 2 weeks to work on it, from brainstorming designs, getting feedback on our proposals, building prototypes and having the kids test them, and creating our final product for them. In brainstorming ideas, we focused on activities that lean into what kids enjoy, and made sure to consider how to make our designs accessible to them. For example, we brainstormed activities we liked when we were kids (like building blocks, train sets, etc.), and considered how to make it obvious to them what they are supposed to do, especially if they can't read.</p>
+            <p>My partner and I had the ideas of creating a pinball-related game or a marble maze. Our initial idea was to build a wooden pinball board, and use the Spike Prime to create the flipper mechanism and create a lot of fun, dynamic obstacles to explore. We also brainstormed variations like having it be larger where they kick the ball instead, or letting them rearrange the obstacles how they wanted.</p>
+        </div>
+
+        <div class="proj-gallery">
+            <img src="./images/final1.jpg" alt="Early project planning and brainstorming">
+            <img src="./images/final2.jpg" alt="Sketches of possible pinball and maze game designs">
+        </div>
+
+        <div class="proj-desc">
+            <p>However, we received feedback that our idea was very similar to simply recreating pinball, so we decided to pivot and create a pinball-like game that the kids could control by moving the entire board itself using a controller. We ultimately ended up going with this idea, but created a maze to get through instead that could be navigated by running into walls, since the ball ended up being hard to finesse around the board. To design our final maze, I created a makeshift whiteboard where we drew out different ideas as seen below.</p>
+        </div>
+
+        <div class="proj-gallery">
+            <img src="./images/final3.jpg" alt="Whiteboard maze design sketch">
+            <img src="./images/final4.jpg" alt="Maze layout sketch on a whiteboard">
+            <img src="./images/final5.jpg" alt="Additional maze concept drawings">
+            <img src="./images/final6.jpg" alt="Final maze plan sketches">
+        </div>
+
+        <div class="proj-desc">
+            <p>For our design, we identified the riskiest assumption test to be getting the maze to respond to a controller: the tilt of the controller needed to reliably control the tilt of the entire maze itself in all directions. For our controller, we used hub-to-hub connection to read the IMU values of one hub. The other hub received those values and moved the motors accordingly to tilt the maze one way or the other based on the position of the initial hub. For the board itself, our first idea was to create a central pivot point for the board, and have 2 mechanisms at the midpoint of 2 adjacent sides to raise and lower the board in both directions. However, after trying to figure out these mechanisms like a lever arm or using 2 rods to turn the rotation of the motor into up and down motion, we changed to a different design since they were overly complicated.</p>
+        </div>
+
+        <div class="proj-gallery">
+            <img src="./images/final7.jpg" alt="Early mechanism and pivot-point prototype">
+            <img src="./images/final8.jpg" alt="Prototype for turning motor rotation into board movement">
+        </div>
+
+        <div class="proj-desc">
+            <p>Our final design used the motors to rotate the entire structure above it, as shown below (multiple iterations). This ended up working much more reliably. The first problem we encountered with this was that there was a lot of give in the motors so the board would tilt significantly on its own, and the motors barely had to turn to tilt the board, making the motors slow and jerky. We minimized both of these problems by gearing down, so there was more torque to turn the whole board and the motors were able to rotate more to tilt the board less. We also had to get creative with how to secure the motors to the plates, as they frequently popped up out of place with repeated use which created more give.</p>
+        </div>
+
+        <div class="proj-gallery">
+            <img src="./images/final9.jpg" alt="Rotating frame mechanism for tilting the maze">
+            <img src="./images/final10.jpg" alt="Gearing used to control maze tilt">
+            <img src="./images/final11.jpg" alt="Motor mounting and plate attachment details">
+        </div>
+
+        <div class="proj-gallery">
+            <img src="./images/final12.jpg" alt="Iterated board support structure">
+            <img src="./images/final13.jpg" alt="Test setup for the tilting maze">
+        </div>
+
+        <div class="proj-video-container">
+            <video controls aria-label="Final mechanism tilt test">
+                <source src="./images/final14.mp4" type="video/mp4">
+                Your browser does not support the video element.
+            </video>
+        </div>
+
+        <div class="proj-desc">
+            <p>For our first prototype testing with the kids, we made a very rough cardboard maze for the kids to navigate through, focusing on making sure our controller and tilt system worked. In terms of feedback, we noticed that many of the kids wanted the maze to be harder, while others struggled with it as it was. For our final design, we addressed this by creating 2 different routes, one easier, and one harder, and guiding them towards one or the other depending on their abilities. The other most valuable piece of feedback we noticed was with our controller. The kids struggled with the concept of tilting the hub, often flipping it upside down or moving it around instead. To help with this, we created a simple joystick for the hub that was attached to the table, so the controller could only move in the exact orientations it needed to.</p>
+        </div>
+
+        <div class="proj-video-container">
+            <video controls aria-label="Kids testing the cardboard maze prototype">
+                <source src="./images/final15.mp4" type="video/mp4">
+                Your browser does not support the video element.
+            </video>
+        </div>
+
+        <div class="proj-gallery">
+            <img src="./images/final16.png" alt="Controller setup with limited movement directions">
+        </div>
+
+        <div class="proj-video-container">
+            <video controls aria-label="Turtle joystick controller testing">
+                <source src="./images/final17.mp4" type="video/mp4">
+                Your browser does not support the video element.
+            </video>
+        </div>
+
+        <div class="proj-desc">
+            <p>In addition to fixing these issues, we focused on rebranding our design and adding obstacles for our final project. We remade the board to be water-themed, building the final maze out of foam core and cutting/painting the walls to look like waves. Next, we 3D printed a bunch of small sea creatures as prizes for the kids. These fit into 3D printed threaded balls that served as our new balls for the maze. This gave the maze a meaning/story for the kids: guiding their animal through the ocean towards them so they could take it home with them. We also laser cut and painted a turtle cover for the joystick to hide the hub and fit with the ocean theme.</p>
+        </div>
+
+        <div class="proj-gallery">
+            <img src="./images/final18.jpg" alt="Completed water-themed foam core maze">
+            <img src="./images/final20.jpg" alt="Turtle cover for the maze joystick">
+        </div>
+
+        <div class="proj-desc">
+            <p>We added a couple simple obstacles, as multiple kids asked for, to make the game more fun. First, we built some simple wave tunnels with construction paper, which were surprisingly effective for the kids. We also added some simple spinners. For these, we mounted a 3rd hub directly underneath the board and attached 2 motors to the underside (no tape on the Legos themselves!) and attached walls to them with a simple axle. We used a hidden force sensor to act as an on/off switch as the hub was inaccessible once our board was attached.</p>
+        </div>
+
+        <div class="proj-gallery">
+            <img src="./images/final21.jpg" alt="Construction paper wave tunnels on the maze">
+            <img src="./images/final22.jpg" alt="Motorized spinner obstacles under the maze board">
+            <img src="./images/final23.jpg" alt="Hidden force sensor and complete obstacle setup">
+        </div>
+
+        <div class="proj-desc">
+            <p>Overall, the kids enjoyed interacting with our project much more with these changes. They especially liked the new ocean-themed design, being able to choose and discover an animal to take home, the idea of doing the hard path after completing the easier one, and being able to use the turtle joystick to control the maze instead of just holding the controller. If we had more time to iterate on our design again, I would want to add more obstacles and further refine the tilting mechanism. We had brainstormed other obstacles like using a color sensor to activate a moving wall, or using frictionless pins to create doors to ram into, but didn't have enough time to create these. I would also want to see if we could gear down further or find another way to reduce the jerkiness and response time of the board. While our final design was definitely playable, it definitely still had these issues. We were overall very proud of our design and it was a great way to wrap up the semester!</p>
+        </div>
+
+        <div class="proj-gallery">
+            <img src="./images/final24.jpg" alt="Completed ocean maze ready for final testing">
+        </div>
+
+        <div class="proj-video-container">
+            <video controls aria-label="Final ocean maze playtest">
+                <source src="./images/final25.mp4" type="video/mp4">
+                Your browser does not support the video element.
+            </video>
+        </div>
+
+        <div class="proj-code">
+            <h3>Final Controller Code:</h3>
+            <pre><code># ===== handheld.py: the HAND-HELD hub =====
+# Hold this hub flat, like a tray, with the light matrix facing up.
+# It measures how far you tilt it (front-back and left-right) and
+# broadcasts those two numbers over Bluetooth with spikecomm.
+# plate.py, running on the other hub, tilts the plate to match.
+
+from spikecomm import Beacon
+from hub import motion_sensor, button, light_matrix
+import time
+
+PREFIX = "!MS"
+
+SWAP_AXES = False
+FLIP_FRONT_BACK = False
+FLIP_LEFT_RIGHT = False
+
+SEND_EVERY_MS = 100
+PRINT_EVERY_MS = 500
+
+
+def read_tilt():
+    yaw, pitch, roll = motion_sensor.tilt_angles()
+    front_back = round(pitch / 10)
+    left_right = round(roll / 10)
+    if SWAP_AXES:
+        front_back, left_right = left_right, front_back
+    if FLIP_FRONT_BACK:
+        front_back = -front_back
+    if FLIP_LEFT_RIGHT:
+        left_right = -left_right
+    return front_back, left_right
+
+
+beacon = Beacon(PREFIX)
+light_matrix.show_image(light_matrix.IMAGE_TARGET)
+print("Hand-held hub ready. Tilt me! Press the LEFT button to make the current tilt 'level'.")
+
+level_front_back = 0
+level_left_right = 0
+
+last_print = time.ticks_ms()
+
+while True:
+    front_back, left_right = read_tilt()
+
+    if button.pressed(button.LEFT):
+        level_front_back = front_back
+        level_left_right = left_right
+        print("New level set:", level_front_back, level_left_right)
+        light_matrix.show_image(light_matrix.IMAGE_YES)
+        time.sleep_ms(500)
+        light_matrix.show_image(light_matrix.IMAGE_TARGET)
+
+    front_back = front_back - level_front_back
+    left_right = left_right - level_left_right
+
+    beacon.broadcast(front_back, left_right)
+
+    if time.ticks_diff(time.ticks_ms(), last_print) >= PRINT_EVERY_MS:
+        print("front_back:", front_back, "  left_right:", left_right)
+        last_print = time.ticks_ms()
+
+    time.sleep_ms(SEND_EVERY_MS)</code></pre>
+        </div>
+
+        <div class="proj-code">
+            <h3>Final Plate Code:</h3>
+            <pre><code># ===== plate.py: the PLATE hub =====
+# Motors A and B control front/back tilt as a pair.
+# Motors C and D control left/right tilt as a pair.
+# Press either hub button to reset the motors to their specified positions.
+
+from spikecomm import Scanner
+from hub import port, light_matrix, button
+import runloop
+import motor
+import motor_pair
+import time
+
+PREFIX = "!MS"
+
+MOTOR_DEGREES_PER_TILT = 0.5
+MAX_MOTOR_DEGREES = 20
+MOTOR_SPEED = 200
+MIN_MOVE_DEGREES = 2
+LOST_SIGNAL_MS = 1000
+
+RESET_SPEED = 200
+RESET_ACCELERATION = 300
+
+latest = {"front_back": 0, "left_right": 0, "time": None}
+
+
+def on_tilt(values):
+    if len(values) == 2:
+        latest["front_back"] = values[0]
+        latest["left_right"] = values[1]
+        latest["time"] = time.ticks_ms()
+
+
+async def main():
+    motor_pair.unpair(motor_pair.PAIR_1)
+    motor_pair.unpair(motor_pair.PAIR_2)
+
+    motor_pair.pair(motor_pair.PAIR_1, port.A, port.B)
+    motor_pair.pair(motor_pair.PAIR_2, port.C, port.D)
+
+    motor_pair.stop(motor_pair.PAIR_1, stop=motor.HOLD)
+    motor_pair.stop(motor_pair.PAIR_2, stop=motor.HOLD)
+
+    scanner = Scanner(PREFIX)
+    scanner.listen(on_tilt)
+
+    front_back_target = 0
+    left_right_target = 0
+    was_hearing = False
+
+    print("Plate hub ready. Waiting for handheld.py ...")
+    light_matrix.show_image(light_matrix.IMAGE_NO)
+
+    while True:
+        hearing = False
+        if latest["time"] is not None:
+            hearing = time.ticks_diff(
+                time.ticks_ms(),
+                latest["time"]
+            ) &lt; LOST_SIGNAL_MS
+
+        if hearing != was_hearing:
+            if hearing:
+                print("Hearing the hand-held hub. Tilt it!")
+                light_matrix.show_image(light_matrix.IMAGE_YES)
+            else:
+                print("Lost the hand-held hub. Going back to level.")
+                light_matrix.show_image(light_matrix.IMAGE_NO)
+            was_hearing = hearing
+
+        if button.pressed(button.LEFT) or button.pressed(button.RIGHT):
+            print("Resetting motor positions.")
+
+            motor_pair.unpair(motor_pair.PAIR_1)
+            motor_pair.unpair(motor_pair.PAIR_2)
+
+            await motor.run_to_absolute_position(
+                port.A, -113, RESET_SPEED,
+                acceleration=RESET_ACCELERATION,
+                stop=motor.HOLD
+            )
+            await motor.run_to_absolute_position(
+                port.B, -113, RESET_SPEED,
+                acceleration=RESET_ACCELERATION,
+                stop=motor.HOLD
+            )
+            await motor.run_to_absolute_position(
+                port.C, -168, RESET_SPEED,
+                acceleration=RESET_ACCELERATION,
+                stop=motor.HOLD
+            )
+            await motor.run_to_absolute_position(
+                port.D, -88, RESET_SPEED,
+                acceleration=RESET_ACCELERATION,
+                stop=motor.HOLD
+            )
+
+            motor_pair.pair(motor_pair.PAIR_1, port.A, port.B)
+            motor_pair.pair(motor_pair.PAIR_2, port.C, port.D)
+
+            motor_pair.stop(motor_pair.PAIR_1, stop=motor.HOLD)
+            motor_pair.stop(motor_pair.PAIR_2, stop=motor.HOLD)
+
+            front_back_target = 0
+            left_right_target = 0
+
+            while button.pressed(button.LEFT) or button.pressed(button.RIGHT):
+                await runloop.sleep_ms(20)
+
+        if hearing:
+            front_back_tilt = latest["front_back"]
+            left_right_tilt = latest["left_right"]
+        else:
+            front_back_tilt = 0
+            left_right_tilt = 0
+
+        new_front_back_target = round(
+            front_back_tilt * MOTOR_DEGREES_PER_TILT
+        )
+        new_front_back_target = max(
+            -MAX_MOTOR_DEGREES,
+            min(MAX_MOTOR_DEGREES, new_front_back_target)
+        )
+
+        front_back_change = new_front_back_target - front_back_target
+        if abs(front_back_change) >= MIN_MOVE_DEGREES:
+            if front_back_change &gt; 0:
+                await motor_pair.move_tank_for_degrees(
+                    motor_pair.PAIR_1,
+                    front_back_change,
+                    MOTOR_SPEED,
+                    MOTOR_SPEED,
+                    stop=motor.HOLD
+                )
+            else:
+                await motor_pair.move_tank_for_degrees(
+                    motor_pair.PAIR_1,
+                    -front_back_change,
+                    -MOTOR_SPEED,
+                    -MOTOR_SPEED,
+                    stop=motor.HOLD
+                )
+            front_back_target = new_front_back_target
+
+        new_left_right_target = round(
+            left_right_tilt * MOTOR_DEGREES_PER_TILT
+        )
+        new_left_right_target = max(
+            -MAX_MOTOR_DEGREES,
+            min(MAX_MOTOR_DEGREES, new_left_right_target)
+        )
+
+        left_right_change = new_left_right_target - left_right_target
+        if abs(left_right_change) >= MIN_MOVE_DEGREES:
+            if left_right_change &gt; 0:
+                await motor_pair.move_tank_for_degrees(
+                    motor_pair.PAIR_2,
+                    left_right_change,
+                    MOTOR_SPEED,
+                    MOTOR_SPEED,
+                    stop=motor.HOLD
+                )
+            else:
+                await motor_pair.move_tank_for_degrees(
+                    motor_pair.PAIR_2,
+                    -left_right_change,
+                    -MOTOR_SPEED,
+                    -MOTOR_SPEED,
+                    stop=motor.HOLD
+                )
+            left_right_target = new_left_right_target
+
+        await runloop.sleep_ms(50)
+
+
+runloop.run(main())</code></pre>
+        </div>
+
+    </div>
+
+</body>
+</html>
